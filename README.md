@@ -1,0 +1,121 @@
+# CISC7204 Semester Project - Final Project Archive
+
+**Team** Class M - Team 05
+**Project** Predicting Residential Housing Prices in Zhuhai: A Data-Analytic and Visualization Study
+**Course** CISC7204 Data Science and Data Visualization, 2026/2027 Semester 1
+**Submitted** 5 December 2026
+
+## Team members
+
+| Name | Student ID | Role |
+|---|---|---|
+| LIAO RONGJIN | MC641440 | Team Liaison + Data Support |
+| CHEONG HOI LAM | MC642531 | Team Reporter |
+| YU SIRAN | MC635717 | Project Analyst + Quality Reviewer |
+| YAO HONGBIN | MC638624 | Project Developer |
+| LI JIAMAN | MC643625 | Team Coordinator + Progress Tracker |
+| HUANG HAO | MC644263 | Team Scribe |
+
+## Research question
+
+Quoted verbatim from the Team Project Proposal (Section 1, submitted 5 November 2026):
+
+> Among the attributes that are observable in public second-hand housing listings in Zhuhai — district,
+> gross floor area, number of bedrooms and bathrooms, floor level, total building floors, building age,
+> orientation, decoration condition, and the presence of an elevator — which attributes are associated with
+> the listing unit price (RMB per square metre), and how accurately can a regression model fitted on those
+> attributes predict the unit price of a listing that the model has not seen before?
+
+Sub-questions (same source):
+
+1. How strongly is each attribute associated with unit price, and do the associations keep their sign and
+   approximate magnitude once district is controlled for?
+2. How much predictive accuracy is lost when the model is restricted to attributes that a buyer can verify
+   before purchase, that is, when text-based and agency-specific fields are excluded?
+3. How do district-level context indicators published by the Zhuhai Bureau of Statistics relate to the
+   district differences in unit price that the model estimates?
+
+Scope: second-hand residential apartments advertised in Zhuhai, Guangdong Province; commercial property,
+new-build pre-sales and rental listings are out of scope. The advertised unit price (RMB per square metre)
+is treated as a proxy for market value; the limitation of this proxy is stated in the proposal (Section 3.4)
+and in the final report (Section 5.5).
+
+## What is in this archive
+
+```
+zhuhai_housing_analysis.ipynb      the full analysis, with outputs already executed
+README.md                          this file
+codebook.md                        field-by-field description of both datasets
+requirements.txt                   pinned package versions the archive was re-verified with
+data/
+  zhuhai_housing_annual_2019_2025.csv   official annual series, 7 records, sourced per record
+  data_dictionary_official.csv          field descriptions for the series above
+  zhuhai_listings_20261111_final.csv    listing sample, 2,820 records, 18 fields
+  data_dictionary_listings.csv          field descriptions for the listing file
+  creprice_zh_20261115.csv              independent asking-price index used as a cross-check
+  listings_collection_20261111.jsonl    raw collector output, 6,196 records, before cleaning
+  estate_details.jsonl                  estate-level facts used to fill building year, 291 estates
+figures/
+  fig1_official_series.png              volume and implied price, 2019-2025
+  fig2_district_medians.png             median asking price by district
+  fig3_area_vs_price.png                area against price, with the weak fitted line
+  fig4_age_by_district.png              median price by age band, one line per district
+```
+
+## Install and rerun
+
+The notebook needs Python 3.10 or newer with four packages. They ship with Anaconda, so no special setup is required.
+
+```
+pip install -r requirements.txt
+```
+
+`requirements.txt` pins the versions the archive was re-verified against: the notebook was re-executed end to end (25 cells, 0 errors) and the key results are identical to the shipped outputs. It was originally executed under pandas 2.3.3 / numpy 2.3.5 / Python 3.13.9 with the same key results.
+
+Open the notebook and run all cells, or run it from the command line:
+
+```
+jupyter nbconvert --to notebook --execute zhuhai_housing_analysis.ipynb --inplace
+```
+
+The notebook reads only from `data/` and writes only to `figures/`. It takes about 40 seconds on a laptop.
+
+## Data sources and dates
+
+| Source | What it gave us | Address | Retrieved |
+|---|---|---|---|
+| Zhuhai Bureau of Statistics, annual statistical communiques | Sales area, sales value, real estate investment, population, disposable income, 2019-2025 | tjj.zhuhai.gov.cn (seven PDF attachments, one per year) | 6 November 2026 |
+| Fang.com Zhuhai second-hand listings (房天下) | Listing-level asking prices, floor area, layout, orientation, floor, estate, district | zh.esf.fang.com | 11 November 2026 |
+| 58.com Zhuhai second-hand listings (58同城) | Same fields plus building year | zh.58.com | 11 November 2026 |
+| Creprice (中国房价行情) | District-level monthly and annual asking-price index | creprice.cn/city/zh.html | 15 November 2026 |
+
+Beike (zh.ke.com) and Anjuke (zhuhai.anjuke.com) were tested on the same day. Both required a login and a
+human verification step, so they contributed no records. This is stated in the report as a limitation rather
+than worked around.
+
+Each record in the official series carries `source_quote`, `source_url` and `retrieved_date`, so any figure in
+the report can be traced back to the sentence in the PDF it came from. Each listing record carries its page
+`url`, so any row can be opened on the platform.
+
+## Main results
+
+- The official series shows floor area sold falling 47.6% from the 2021 peak to 2025, while the implied unit
+  price fell 22.3% over the same period. Volume moved about twice as far as price.
+- The listing sample holds 2,820 records across all five districts and one to six bedrooms. Median asking price
+  is 17,927 CNY per square metre.
+- An area-only model explains 7% of the variance in unit price. Adding district, rooms, orientation and floor
+  lifts it to 68%. Adding building age lifts it to 71%, and adding estate fixed effects to 88%.
+- Out of sample, the preferred specification has an RMSE of 6,316 CNY per square metre against a median test
+  price of about 18,000, which is a 26.7% mean absolute percentage error.
+
+## Reuse and licence
+
+The statistical communiques are public government documents. The listing records were read from public
+listing pages for academic use in this course; they are included so that the analysis can be reproduced, and
+they should not be redistributed or used commercially.
+
+## AI use
+
+AI tools were used to help plan the collection, write the cleaning code and check the wording of the report and
+the deck. All numbers in this archive come from the code in the notebook and were re-run before submission.
+The division of work and each member's own contribution are set out in the report, Section 7.

@@ -1,0 +1,9 @@
+# Verified by re-running zhuhai_housing_analysis.ipynb end-to-end (25 cells, 0 errors);
+# key results identical to the shipped outputs (median 17,927; R2 0.066/0.683/0.883;
+# RMSE 6,315; MAPE 26.7%). The notebook was originally executed under
+# pandas 2.3.3 / numpy 2.3.5 / Python 3.13.9 with the same key results.
+# Any standard Jupyter install (e.g. Anaconda) provides the nbconvert runner.
+pandas==3.0.3
+numpy==2.4.6
+matplotlib==3.11.0
+statsmodels==0.14.6

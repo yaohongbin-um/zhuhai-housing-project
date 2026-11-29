@@ -1,0 +1,14 @@
+﻿field,meaning,unit,note
+year,统计年度,int,公报标题年份
+sales_area_total_10k_m2,商品房销售面积,万平方米,公报房地产段原文
+sales_area_residential_10k_m2,其中住宅销售面积,万平方米,公报房地产段原文
+sales_value_total_100m_cny,商品房销售额,亿元,公报房地产段原文
+sales_value_residential_100m_cny,其中住宅销售额,亿元,公报房地产段原文
+real_estate_investment_100m_cny,房地产开发投资,亿元,公报房地产段原文
+permanent_population_10k,年末常住人口,万人,2019、2020 年公报未以同一句式给出，留空不推测
+disposable_income_cny,全体居民人均可支配收入,元/年,公报人民生活段原文
+implied_price_total_cny_m2,隐含商品房均价（派生）,元/平方米,销售额÷销售面积，四舍五入到元
+implied_price_residential_cny_m2,隐含住宅均价（派生）,元/平方米,住宅销售额÷住宅销售面积
+source_quote,原文摘录,文本,逐条回溯用，未做改写
+source_url,公报 PDF 地址,URL,珠海市统计局官网附件
+retrieved_date,抓取日期,日期,全部为 2026-11-06
