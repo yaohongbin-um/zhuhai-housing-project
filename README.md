@@ -44,6 +44,7 @@ and in the final report (Section 5.5).
 
 ```
 zhuhai_housing_analysis.ipynb      the full analysis, with outputs already executed
+robustness_grouped_cv.py           grouped-CV robustness check added after peer review
 README.md                          this file
 codebook.md                        field-by-field description of both datasets
 requirements.txt                   pinned package versions the archive was re-verified with
@@ -107,6 +108,38 @@ the report can be traced back to the sentence in the PDF it came from. Each list
   lifts it to 68%. Adding building age lifts it to 71%, and adding estate fixed effects to 88%.
 - Out of sample, the preferred specification has an RMSE of 6,316 CNY per square metre against a median test
   price of about 18,000, which is a 26.7% mean absolute percentage error.
+
+## Robustness check added after peer review (30 Nov 2026)
+
+Peer reviewer CUI JUNRUI pointed out that the random 80/20 split lets several near-identical posts of the
+same estate straddle the training and test sets, which understates out-of-sample error, and recommended
+grouped cross-validation by estate as the primary metric with the random split kept only as a comparison.
+
+`robustness_grouped_cv.py` re-evaluates the M3 specification on exactly the same rows and seed as the
+notebook (5-fold GroupKFold on `estate`, 733 groups = 732 estates plus one `unknown` group holding two
+records with a missing estate name). Design notes: the design matrix is built once over the full sample so
+no fold can meet an unseen category; plain OLS is used because only point predictions matter here. Prepared
+with AI assistance, following the project's AI-use declaration. Results:
+
+| Evaluation | RMSE (CNY per m2) | MAPE |
+|---|---|---|
+| Random 80/20 split (seed 20261111, as in the notebook) | 6,316 | 26.7% |
+| Grouped 5-fold CV by estate — pooled | **6,530** | **27.4%** |
+| Grouped CV, per-fold range | 6,062 – 7,529 | 25.9% – 28.9% |
+
+The random-split figure reproduces the notebook's out-of-sample check (MAPE identical at 26.7%; the RMSE
+differs only by rounding, 6,316 vs the printed 6,315), which verifies that the script evaluates the same
+specification. The grouped metric is the honest headline: the random split is about 3.4% optimistic because
+of same-estate leakage. Reporting the per-fold spread also fulfils the proposal's success criterion 5.3
+("the spread of error across cross-validation folds").
+
+This addendum does not modify the team's executed notebook; merging the grouped metric into the notebook and
+report before the 5 December submission is recommended to the team.
+
+**On ecological inference:** as the reviewer further advised, district-level statistics (the official annual
+series and the Creprice index) are used only in district-level aggregations (Table 7) and are never attached
+to individual listings; the models use district as a listing-level categorical fixed effect estimated from
+the listing sample itself. The review confirmed this design and it is now stated explicitly here.
 
 ## Reuse and licence
 
