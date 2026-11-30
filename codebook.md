@@ -63,9 +63,9 @@ project also collects listing-level data.
 2. Remove villas, townhouses and similar (224 rows): titles or tags containing 别墅, 独栋, 双拼, 联排, 叠墅.
 3. Remove parsing noise and out-of-range values (101 rows): `rooms` outside 1 to 6, `area` outside 15 to 400 m2,
    `unit_price` outside 2,000 to 80,000 CNY per m2, `total_wan` outside 5 to 5,000.
-4. Merge near-duplicate posts across platforms (223 rows): same `estate`, `area` within 1 m2, `total_wan`
+4. Merge near-duplicate posts across platforms (286 rows): same `estate`, `area` within 1 m2, `total_wan`
    within 1. One row is kept, the other dropped.
-5. Drop records that could not be assigned to one of the five Zhuhai districts (9 records, plus 4 records in
+5. Drop records that could not be assigned to one of the five Zhuhai districts (21 records, including 4 in
    坦洲, which belongs to Zhongshan).
 
 ### Known biases

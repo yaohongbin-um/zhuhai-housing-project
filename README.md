@@ -69,7 +69,7 @@ figures/
 
 ## Install and rerun
 
-The notebook needs Python 3.10 or newer with four packages. They ship with Anaconda, so no special setup is required.
+The notebook needs Python 3.11 or newer with four packages. They ship with Anaconda, so no special setup is required.
 
 ```
 pip install -r requirements.txt

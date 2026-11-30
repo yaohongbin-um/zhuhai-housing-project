@@ -3,6 +3,7 @@
 # RMSE 6,315; MAPE 26.7%). The notebook was originally executed under
 # pandas 2.3.3 / numpy 2.3.5 / Python 3.13.9 with the same key results.
 # Any standard Jupyter install (e.g. Anaconda) provides the nbconvert runner.
+# Requires Python 3.11 or newer: every pinned package above declares >= 3.11.
 pandas==3.0.3
 numpy==2.4.6
 matplotlib==3.11.0
