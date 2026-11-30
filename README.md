@@ -102,6 +102,20 @@ Each record in the official series carries `source_quote`, `source_url` and `ret
 the report can be traced back to the sentence in the PDF it came from. Each listing record carries its page
 `url`, so any row can be opened on the platform.
 
+## Method
+
+The analysis rests on two datasets. The official series (2019-2025) is rebuilt from the seven annual
+statistical communiques, and each record keeps the sentence and address it came from, so every number can be
+traced to a source PDF. The listing sample is a single snapshot collected on 11 November 2026 from public
+Fang.com and 58.com pages; the cleaning funnel runs from 6,196 raw records to 2,820 analysed listings through
+de-duplication, removal of villas and townhouses, field and range checks, and cross-platform merging. All
+models are OLS on the listing sample with HC1 robust standard errors: M1 regresses unit price on floor area,
+M2 on log area, M3 adds rooms, district, orientation and floor, M4 adds building age, M5 uses log price, and
+M6 adds estate fixed effects. Out-of-sample accuracy is measured on a seeded 80/20 split (seed 20261111) and,
+after peer review, by 5-fold grouped cross-validation by estate. District-level statistics enter only
+district-level comparisons, never individual listings. The notebook records the full specification ladder,
+the cross-check against the Creprice index, and a Cairo review of each figure.
+
 ## Main results
 
 - The official series shows floor area sold falling 47.6% from the 2021 peak to 2025, while the implied unit
@@ -112,6 +126,22 @@ the report can be traced back to the sentence in the PDF it came from. Each list
   lifts it to 68%. Adding building age lifts it to 71%, and adding estate fixed effects to 88%.
 - Out of sample, the preferred specification has an RMSE of 6,316 CNY per square metre against a median test
   price of about 18,000, which is a 26.7% mean absolute percentage error.
+
+## Limitations
+
+- **Asking prices, not transaction prices.** The gap between the advertised and the agreed price cannot be
+  measured from public pages.
+- **One snapshot in time (11 November 2026).** The listing sample has no time dimension, so the annual series
+  carries change over time instead.
+- **Two platforms only.** Beike and Anjuke required a login and a captcha on the collection day and
+  contributed no records, which may bias the sample towards agencies that post on Fang.com and 58.com.
+- **Building age is missing for 583 of 2,820 listings (21%)**, so models that use age run on 2,237 records.
+- **No causal claim.** District coefficients capture everything correlated with district - schools, transport,
+  new-build supply - and are descriptive price differentials.
+- **The planned estate-level map was dropped** because the sample carries no coordinates; the age-by-district
+  panel replaces it.
+- **The random 80/20 split is about 3.4% optimistic** because near-identical posts of the same estate can
+  straddle the split; the grouped result is the honest headline.
 
 ## Robustness check added after peer review (30 Nov 2026)
 
