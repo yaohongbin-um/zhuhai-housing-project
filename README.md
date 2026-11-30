@@ -69,7 +69,8 @@ figures/
 
 ## Install and rerun
 
-The notebook needs Python 3.11 or newer with four packages. They ship with Anaconda, so no special setup is required.
+The notebook needs Python 3.11 or newer with four packages; the grouped-CV script adds scikit-learn as a
+fifth. All five ship with Anaconda, so no special setup is required.
 
 ```
 pip install -r requirements.txt
