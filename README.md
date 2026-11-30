@@ -112,10 +112,11 @@ Fang.com and 58.com pages; the cleaning funnel runs from 6,196 raw records to 2,
 de-duplication, removal of villas and townhouses, field and range checks, and cross-platform merging. All
 models are OLS on the listing sample with HC1 robust standard errors: M1 regresses unit price on floor area,
 M2 on log area, M3 adds rooms, district, orientation and floor, M4 adds building age, M5 uses log price, and
-M6 adds estate fixed effects. Out-of-sample accuracy is measured on a seeded 80/20 split (seed 20261111) and,
-after peer review, by 5-fold grouped cross-validation by estate. District-level statistics enter only
-district-level comparisons, never individual listings. The notebook records the full specification ladder,
-the cross-check against the Creprice index, and a Cairo review of each figure.
+M6 replaces district with estate fixed effects (estate nests district). Out-of-sample accuracy is measured on a
+seeded 80/20 split (seed 20261111) and, after peer review, by 5-fold grouped cross-validation by estate.
+District-level statistics enter only district-level comparisons, never individual listings. The notebook
+records the full specification ladder, the cross-check against the Creprice index, and a Cairo review of each
+figure.
 
 ## Main results
 
