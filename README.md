@@ -8,14 +8,17 @@
 
 ## Team members
 
-| Name | Student ID | Role |
-|---|---|---|
-| LIAO RONGJIN | MC641440 | Team Liaison + Data Support |
-| CHEONG HOI LAM | MC642531 | Team Reporter |
-| YU SIRAN | MC635717 | Project Analyst + Quality Reviewer |
-| YAO HONGBIN | MC638624 | Project Developer |
-| LI JIAMAN | MC643625 | Team Coordinator + Progress Tracker |
-| HUANG HAO | MC644263 | Team Scribe |
+| Name | Role |
+|---|---|
+| LIAO RONGJIN | Team Liaison + Data Support |
+| CHEONG HOI LAM | Team Reporter |
+| YU SIRAN | Project Analyst + Quality Reviewer |
+| YAO HONGBIN | Project Developer |
+| LI JIAMAN | Team Coordinator + Progress Tracker |
+| HUANG HAO | Team Scribe |
+
+Student IDs are deliberately omitted from this public page and are available in the
+UMMoodle submission instead.
 
 ## Research question
 
